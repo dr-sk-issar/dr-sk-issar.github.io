@@ -1,0 +1,6 @@
+{{- $src := .Destination }}
+{{- if not .PlainText }}{{ errorf "%s: photo %q needs a short description inside the square brackets." .Page.File.Path $src }}{{ end }}
+{{- with .Page.Resources.Get $src }}
+  {{- $i := . }}{{ if gt .Width 1400 }}{{ $i = .Resize "1400x webp" }}{{ else }}{{ $i = .Resize (printf "%dx webp" .Width) }}{{ end }}
+<figure><img src="{{ $i.RelPermalink }}" width="{{ $i.Width }}" height="{{ $i.Height }}" alt="{{ $.PlainText }}" loading="lazy">{{ with $.Title }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+{{- else }}{{ errorf "%s: photo %q is not in the same folder." .Page.File.Path $src }}{{ end }}

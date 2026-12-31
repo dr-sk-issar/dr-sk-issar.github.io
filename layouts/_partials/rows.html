@@ -1,0 +1,5 @@
+<ol class="rows">
+  {{- range . }}
+  <li><span class="when">{{ .when }}</span><div><h3>{{ .role }}</h3><p>{{ .where }}</p></div></li>
+  {{- end }}
+</ol>

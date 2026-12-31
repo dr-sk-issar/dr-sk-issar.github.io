@@ -1,0 +1,18 @@
+# Phone numbers, OPD hours and addresses. Shown on the home page and in the footer.
+phones:
+  - { show: "83499 99514", dial: "+918349999514" }
+  - { show: "92327 00520", dial: "+919232700520" }
+locations:
+  - city: Durg
+    city_hi: दुर्ग
+    name: LifeCare Scan & Research
+    address: Om Parisar, Mohan Nagar, Durg, Chhattisgarh
+    address_hi: लाइफकेयर, ओम परिसर, मोहन नगर, दुर्ग (छ.ग.)
+    hours: 10 am to 3 pm
+    days: Monday to Saturday
+    hours_hi: सुबह 10 से दोपहर 3 बजे
+    days_hi: सोमवार से शनिवार
+  - city: Bhilai
+    city_hi: भिलाई
+    address: Shivnath Complex, Supela, Bhilai, Chhattisgarh
+    address_hi: शिवनाथ कॉम्प्लेक्स, सुपेला, भिलाई (छ.ग.)

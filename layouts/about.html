@@ -1,0 +1,8 @@
+{{ define "main" }}
+<div class="wrap page-head about-head">
+  <div><h1>{{ .Title }}</h1><div class="prose">{{ .Content }}</div></div>
+  {{ partial "portrait.html" (dict "eager" false) }}
+</div>
+<section class="wrap band split" aria-labelledby="exp"><h2 id="exp">Experience</h2>{{ partial "rows.html" hugo.Data.career.experience }}</section>
+<section class="wrap band split" aria-labelledby="qual"><h2 id="qual">Qualifications</h2>{{ partial "rows.html" hugo.Data.career.qualifications }}</section>
+{{ end }}

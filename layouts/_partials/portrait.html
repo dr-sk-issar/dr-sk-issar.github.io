@@ -1,0 +1,5 @@
+{{- $img := resources.Get "images/portrait.webp" }}
+{{- $s := $img.Resize "560x webp q85" }}{{ $l := $img.Resize "1100x webp q85" }}
+<div class="scope scope-portrait">
+  <img src="{{ $l.RelPermalink }}" srcset="{{ $s.RelPermalink }} 560w, {{ $l.RelPermalink }} 1100w" sizes="(min-width: 60rem) 30rem, 80vw" width="{{ $l.Width }}" height="{{ $l.Height }}" alt="Portrait of Dr. S. K. Issar"{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}>
+</div>

@@ -1,0 +1,33 @@
+{{ define "main" }}
+<div class="wrap page-head"><h1>{{ .Title }}</h1></div>
+{{- with site.GetPage "/conferences" }}
+<section class="wrap band split" id="conferences" aria-labelledby="conf-h">
+  <h2 id="conf-h">Conferences</h2>
+  <div>
+    <p class="intro">Dr. Issar has been invited faculty at national and international conferences.</p>
+    {{- with .RegularPages }}
+    <ol class="rows">
+      {{- range .ByDate.Reverse }}
+      <li>
+        <span class="when">{{ .Date.Format "Jan 2006" }}</span>
+        <div>
+          <h3>{{ .Title }}</h3>
+          <p>{{ .Params.place }}{{ with .Params.role }} · {{ . }}{{ end }}</p>
+          {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+          {{- $p := . }}
+          {{- with .Params.photo }}
+            {{- with $p.Resources.Get . }}
+              {{- $s := .Fit "1200x900 webp" }}
+              <img class="photo" src="{{ $s.RelPermalink }}" width="{{ $s.Width }}" height="{{ $s.Height }}" alt="{{ $p.Params.photo_alt }}" loading="lazy">
+            {{- else }}{{ errorf "%s: photo %q is not in the conference folder." $p.File.Path . }}{{ end }}
+          {{- end }}
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+<section class="wrap band split" id="awards" aria-labelledby="aw-h"><h2 id="aw-h">Awards</h2>{{ partial "awards.html" . }}</section>
+{{ end }}

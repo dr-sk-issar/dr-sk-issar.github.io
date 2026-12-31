@@ -1,0 +1,8 @@
+{{- $out := false }}
+{{- $p := .page }}
+{{- with $p.Params.lead }}
+  {{- $img := $p.Resources.Get . }}
+  {{- if not $img }}{{ errorf "%s: lead photo %q is not in the case folder." $p.File.Path . }}
+  {{- else }}{{ $out = $img.Fill (printf "%dx%d webp" $.size $.size) }}{{ end }}
+{{- end }}
+{{- return $out }}

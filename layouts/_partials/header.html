@@ -1,0 +1,15 @@
+{{- $here := .RelPermalink }}
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>Dr. S. K. Issar</a>
+    <nav aria-label="Main">
+      {{- range slice (dict "u" "/cases/" "n" "Cases") (dict "u" "/awards-conferences/" "n" "Awards & conferences") (dict "u" "/about/" "n" "About") }}
+      {{- $u := .u | relURL }}
+      <a href="{{ $u }}"{{ if eq $here $u }} aria-current="page"{{ else if hasPrefix $here $u }} aria-current="true"{{ end }}>{{ .n }}</a>
+      {{- end }}
+    </nav>
+    {{- with index hugo.Data.practice.phones 0 }}
+    <a class="btn btn-small" href="tel:{{ .dial }}" aria-label="Call {{ .show }} for an appointment">{{ partial "icon-phone.html" . }}Call</a>
+    {{- end }}
+  </div>
+</header>

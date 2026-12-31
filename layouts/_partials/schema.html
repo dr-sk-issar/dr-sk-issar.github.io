@@ -1,0 +1,10 @@
+{{- $durg := index hugo.Data.practice.locations 0 }}
+{{- $phones := slice }}{{ range hugo.Data.practice.phones }}{{ $phones = $phones | append .dial }}{{ end }}
+{{- $d := dict
+  "@context" "https://schema.org" "@type" "Physician"
+  "name" "Dr. Sanjeev Kumar Issar" "url" site.BaseURL
+  "image" ("og.png" | absURL) "medicalSpecialty" "https://schema.org/Gastroenterologic"
+  "telephone" $phones
+  "address" (dict "@type" "PostalAddress" "streetAddress" "Om Parisar, Mohan Nagar" "addressLocality" "Durg" "addressRegion" "Chhattisgarh" "addressCountry" "IN")
+  "openingHours" "Mo-Sa 10:00-15:00" }}
+<script type="application/ld+json">{{ $d | jsonify | safeJS }}</script>

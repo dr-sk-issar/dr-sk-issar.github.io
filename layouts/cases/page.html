@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{- if not (and .Params.consent_obtained .Params.identity_removed) }}
+  {{- $m := printf "%s: set consent_obtained and identity_removed to true once both are done. The site will not publish this case without them." .File.Path }}
+  {{- if .Draft }}{{ warnf "%s" $m }}{{ else }}{{ errorf "%s" $m }}{{ end }}
+{{- end }}
+<article>
+  <header class="case-hero">
+    <div class="wrap case-hero-in">
+      <div>
+        <h1>{{ .Title }}</h1>
+        {{- with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+        <p class="creds"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
+        {{- with .GetTerms "topics" }}
+        <p class="chips">{{ range . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</p>
+        {{- end }}
+      </div>
+      {{- with partial "lead.html" (dict "page" . "size" 900) }}
+      <div class="scope"><img src="{{ .RelPermalink }}" width="900" height="900" alt="{{ $.Params.lead_alt }}"></div>
+      {{- end }}
+    </div>
+  </header>
+  <div class="wrap prose case-body">
+    {{ .Content }}
+    <p class="case-note">Published with the patient’s consent. Details that could identify the patient have been removed.</p>
+    <p><a href="{{ "/cases/" | relURL }}">All cases</a></p>
+  </div>
+</article>
+{{ end }}

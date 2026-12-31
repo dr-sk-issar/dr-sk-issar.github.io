@@ -1,0 +1,69 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <h1>Dr. Sanjeev Kumar Issar</h1>
+      <p class="lead">Gastroenterologist in Durg, Chhattisgarh, with over three decades in practice.</p>
+      <p class="creds">M.B.B.S., M.D. (Medicine), D.M. (Gastroenterology)<br>Formerly Executive Director (Medical &amp; Health Services), Bhilai Steel Plant, SAIL</p>
+      <div class="actions">
+        {{- with index hugo.Data.practice.phones 0 }}
+        <a class="btn btn-mint" href="tel:{{ .dial }}">{{ partial "icon-phone.html" . }}Call {{ .show }}</a>
+        {{- end }}
+        <a class="btn btn-line" href="#opd">OPD timings</a>
+      </div>
+    </div>
+    {{ partial "portrait.html" (dict "eager" true) }}
+  </div>
+</section>
+
+{{- $durg := index hugo.Data.practice.locations 0 }}{{ $bhilai := index hugo.Data.practice.locations 1 }}
+<section class="wrap band" id="opd" aria-labelledby="opd-h">
+  <h2 id="opd-h">See the doctor</h2>
+  <div class="opd">
+    <div class="card card-mint">
+      <h3>OPD in Durg</h3>
+      <p class="hours">{{ $durg.hours }}</p>
+      <p class="days">{{ $durg.days }}</p>
+      <p>{{ $durg.name }}, {{ $durg.address }}</p>
+      <div class="tels">
+        <p>Book an appointment</p>
+        {{- range hugo.Data.practice.phones }}
+        <a href="tel:{{ .dial }}">{{ partial "icon-phone.html" . }}{{ .show }}</a>
+        {{- end }}
+      </div>
+      <p class="also"><strong>{{ $bhilai.city }}:</strong> {{ $bhilai.address }}. Please call for timings.</p>
+    </div>
+    <div class="card card-teal" lang="hi">
+      <h3>दुर्ग में ओपीडी</h3>
+      <p class="hours">{{ $durg.hours_hi }}</p>
+      <p class="days">{{ $durg.days_hi }}</p>
+      <p>{{ $durg.address_hi }}</p>
+      <div class="tels">
+        <p>अपना अपॉइंटमेंट बुक करें</p>
+        {{- range hugo.Data.practice.phones }}
+        <a href="tel:{{ .dial }}">{{ partial "icon-phone.html" . }}{{ .show }}</a>
+        {{- end }}
+      </div>
+      <p class="also"><strong>{{ $bhilai.city_hi }}:</strong> {{ $bhilai.address_hi }}। समय जानने के लिए कॉल करें।</p>
+    </div>
+  </div>
+</section>
+
+{{- $cases := where site.RegularPages "Section" "cases" }}
+{{- with $cases }}
+<section class="wrap band" aria-labelledby="cases-h">
+  <div class="head"><h2 id="cases-h">Interesting cases</h2><a href="{{ "/cases/" | relURL }}">All cases</a></div>
+  {{ partial "case-list.html" (first 3 .ByDate.Reverse) }}
+</section>
+{{- end }}
+
+<section class="wrap band split" aria-labelledby="career-h">
+  <div><h2 id="career-h">Career</h2><a href="{{ "/about/" | relURL }}">Training and qualifications</a></div>
+  {{ partial "rows.html" hugo.Data.career.experience }}
+</section>
+
+<section class="wrap band split" aria-labelledby="awards-h">
+  <div><h2 id="awards-h">Awards</h2><a href="{{ "/awards-conferences/" | relURL }}">Awards &amp; conferences</a></div>
+  {{ partial "awards.html" . }}
+</section>
+{{ end }}

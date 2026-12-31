@@ -1,0 +1,24 @@
+baseURL: https://dr-sk-issar.github.io/
+locale: en-IN
+title: Dr. S. K. Issar
+timeZone: Asia/Kolkata
+enableRobotsTXT: true
+disableKinds: [taxonomy]
+taxonomies:
+  topic: topics
+permalinks:
+  term:
+    topics: /cases/topic/:slug/
+outputs:
+  home: [html]
+  section: [html, rss]
+  term: [html]
+params:
+  description: Dr. Sanjeev Kumar Issar, consultant gastroenterologist in Durg, Chhattisgarh. OPD timings, appointments, interesting cases, awards and conferences.
+markup:
+  goldmark:
+    renderer:
+      unsafe: false
+imaging:
+  webp:
+    quality: 82

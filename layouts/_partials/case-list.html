@@ -1,0 +1,14 @@
+<ul class="cases">
+  {{- range . }}
+  <li>
+    <a class="case-link" href="{{ .RelPermalink }}">
+      <span class="scope scope-thumb" aria-hidden="true">{{ with partial "lead.html" (dict "page" . "size" 240) }}<img src="{{ .RelPermalink }}" width="120" height="120" alt="" loading="lazy">{{ end }}</span>
+      <span class="case-text">
+        <span class="case-title">{{ .Title }}</span>
+        <span class="case-desc">{{ .Description }}</span>
+        <span class="case-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ with .Params.topics }} · {{ delimit . ", " }}{{ end }}</span>
+      </span>
+    </a>
+  </li>
+  {{- end }}
+</ul>

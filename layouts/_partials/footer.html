@@ -1,0 +1,19 @@
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p class="foot-name">Dr. Sanjeev Kumar Issar</p>
+      <p>M.B.B.S., M.D. (Medicine), D.M. (Gastroenterology)</p>
+    </div>
+    <div>
+      {{- range hugo.Data.practice.phones }}
+      <a class="foot-tel" href="tel:{{ .dial }}">{{ .show }}</a>
+      {{- end }}
+    </div>
+    <div>
+      {{- range hugo.Data.practice.locations }}
+      <p>{{ .address }}</p>
+      {{- end }}
+    </div>
+    <p class="foot-note">The information on this site is for education. It does not replace a consultation with a doctor.</p>
+  </div>
+</footer>

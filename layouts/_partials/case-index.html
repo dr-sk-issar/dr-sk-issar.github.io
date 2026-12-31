@@ -1,0 +1,19 @@
+{{- $all := "/cases/" | relURL }}
+<div class="wrap page-head">
+  <h1>{{ if eq .Kind "term" }}Cases: {{ .Title }}{{ else }}{{ .Title }}{{ end }}</h1>
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{- with site.Taxonomies.topics }}
+  <nav class="chips" aria-label="Filter cases by topic">
+    <a href="{{ $all }}"{{ if eq $.Kind "section" }} aria-current="page"{{ end }}>All</a>
+    {{- range .Alphabetical }}
+    <a href="{{ .Page.RelPermalink }}"{{ if eq $.RelPermalink .Page.RelPermalink }} aria-current="page"{{ end }}>{{ .Page.Title }}</a>
+    {{- end }}
+  </nav>
+  {{- end }}
+</div>
+<div class="wrap band">
+  {{- with .RegularPages }}{{ partial "case-list.html" .ByDate.Reverse }}
+  {{- else }}
+  <p class="empty">No cases have been published yet. Until then, you can read about <a href="{{ "/about/" | relURL }}">Dr. Issar’s training and career</a>.</p>
+  {{- end }}
+</div>

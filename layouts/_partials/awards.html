@@ -1,0 +1,6 @@
+<ol class="rows">
+  {{- with site.GetPage "/awards" }}
+  {{- range .RegularPages.ByDate.Reverse }}
+  <li><span class="when">{{ .Date.Format "2006" }}</span><div><h3>{{ .Title }}</h3><p>{{ .Params.event }}</p></div></li>
+  {{- end }}{{ end }}
+</ol>
